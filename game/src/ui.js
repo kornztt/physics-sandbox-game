@@ -48,7 +48,7 @@ export function buildUI(game) {
           <button id="btn-storm" class="primary">▶ Start the storm</button>
           <p class="storm-time" id="storm-time"></p>
         </div>
-        <div class="card">
+        <div class="card howto-card">
           <h2>How to play</h2>
           <p class="hint">1–0 pick a tool · drag to place beams · Space pauses · R restarts · Del erases the selected part. Iron snaps, wood bends, rope sags — build, test, break, rebuild.</p>
         </div>
@@ -131,6 +131,16 @@ export function showWin(game, stars, title) {
   const ui = game.ui;
   ui.winBanner.hidden = false;
   const next = game.levelIndex + 1 < game.levels.length;
+  // In shot mode the banner is a compact stamp, not a modal: it must not
+  // cover the bridge or the delivered ball the screenshot is about.
+  if (game.shotMode) {
+    ui.winBanner.innerHTML = `
+    <div class="win-inner">
+      <div class="win-title">${title}</div>
+      <div class="win-stars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+    </div>`;
+    return;
+  }
   ui.winBanner.innerHTML = `
     <div class="win-inner">
       <div class="win-title">${title}</div>

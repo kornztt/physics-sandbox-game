@@ -117,8 +117,21 @@ body {
   padding: 9px 16px; font-size: 14px; white-space: nowrap;
 }
 
+/* Shot mode (?shot=1..4): the screenshot is the entry, so the chrome gets
+   out of the way — no "How to play" card, and the win banner is a compact
+   stamp at the top instead of a modal over the middle of the canvas. */
+.shot-mode .howto-card { display: none; }
+.shot-mode .win-banner { top: 22%; padding: 12px 22px; }
+.shot-mode .win-title { font-size: 30px; }
+.shot-mode .win-stars { font-size: 24px; margin: 2px 0; }
+
 @media (max-width: 900px) {
   .layout { flex-direction: column; }
   .rail { flex: 1 1 auto; width: 100%; }
   .brand-sub { display: none; }
+  /* The top bar is one flex row: without wrapping, the level tabs and the
+     action buttons run 748px wide on a 390px phone. */
+  .topbar { flex-wrap: wrap; }
+  .levels { margin-left: 0; flex-wrap: wrap; }
+  .top-actions { flex-wrap: wrap; }
 }

@@ -171,6 +171,9 @@ function boot() {
   const shot = Number(params.get('shot') || 0);
   if (shot >= 1 && shot <= 4) {
     game.shotMode = true;
+    // Shot mode hides the "How to play" card: in a 1280-wide screenshot
+    // its small text is unreadable grey noise, not information.
+    document.getElementById('app').classList.add('shot-mode');
     buildShot(game, shot);
     game.state.paused = true;
     game.render(ctx);
